@@ -4,7 +4,7 @@ Static site for Hold Your Fire. Served by GitHub Pages from the root of the `mai
 
 | Path | What |
 |---|---|
-| `/` | landing page (`index.html`) |
+| `/` | landing page (`index.html`, with its own `home.css` and `home.js`; game art in `img/`, the game's fonts in `fonts/`) |
 | `/r/{ROOM_CODE}` | invitation page: GitHub Pages serves `404.html` for it, and `page.js` reads the code from the path |
 | `/.well-known/assetlinks.json` | Android App Links association |
 | `/.well-known/apple-app-site-association` | iOS Universal Links association (JSON, no extension) |
@@ -12,7 +12,7 @@ Static site for Hold Your Fire. Served by GitHub Pages from the root of the `mai
 | `/support/` | contact page (email and what to include) |
 | `/app-ads.txt` | AdMob seller declaration, a verbatim copy of the one at ronconapps.github.io (publisher `pub-3686302159829912`) |
 
-`site.js` is the only file to edit for store links (`PLAY_URL`, `APP_STORE_ID`). The invitation page never claims a room exists or is open: the game checks that when the player joins.
+`site.js` is the only file to edit for store links (`PLAY_URL`, `PLAY_PUBLIC`, `APP_STORE_ID`). The invitation page never claims a room exists or is open: the game checks that when the player joins.
 
 ## Values still to fill in
 - `.well-known/assetlinks.json`: DONE. Both fingerprints are filled in: the upload key (read from the release AAB) and the Google Play app-signing key (classical key, copied from Play Console -> App signing on 2026-11-21).

@@ -1,0 +1,154 @@
+/* The home page only. The invitation and support pages use site.css. Colours and fonts are the game's own. */
+@font-face{font-family:"Lilita One";src:url(/fonts/LilitaOne.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Nunito";src:url(/fonts/NunitoBold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#0E1220;--panel:#111728;--raised:#1B2336;--button:#26304A;--gold:#FFC94D;--red:#FF4D5E;--special:#B681FF;--cyan:#33E6C8;--text:#F4F6FF;--dim:#A6AFCB;--soft:#C3CAE0;--display:"Lilita One",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--text);font:700 18px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%;height:auto}
+ol,ul{list-style:none}
+h1,h2,h3,b,strong,em{font-family:var(--display);font-weight:400;font-style:normal}
+
+/* hero */
+.hero{position:relative;height:820px;overflow:hidden;display:flex;align-items:center}
+.hero picture img{position:absolute;top:0;left:min(12%,calc(100% - 1230px));width:max(100%,1440px);max-width:none;height:100%;object-fit:cover;object-position:left center}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 418px,rgba(14,18,32,.86) 504px,rgba(14,18,32,0) 662px)}
+.copy{position:relative;padding-left:64px;width:560px}
+.logo{width:330px;display:block}
+h1{font-size:62px;line-height:1.04;margin:30px 0 16px;text-shadow:0 4px 0 #070914}
+h1 span{display:block;white-space:nowrap}
+.red{color:var(--red)}
+.copy p{color:var(--soft);max-width:25rem}
+
+/* store buttons */
+.btns{display:flex;gap:14px;margin-top:28px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:164px;padding:10px 24px 12px;border-radius:16px;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #8c581a;font:22px/1.2 var(--display);text-decoration:none;text-align:center}
+.btn.alt{background:var(--button);color:var(--text);box-shadow:0 6px 0 #151a29}
+.btn small{font:700 12px/1.4 "Nunito",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.btn.live small{display:none}
+.btn.live{min-height:62px}
+.btn[aria-disabled=true]{cursor:default}
+.btns.end{justify-content:center;margin-top:46px}
+
+/* sections */
+.band{background:var(--panel)}
+.wrap{max-width:1160px;margin:0 auto;padding:72px 24px}
+h2{font-size:44px;line-height:1.05;text-align:center;margin-bottom:34px;text-shadow:0 3px 0 #070914}
+.card{background:var(--raised);border-radius:20px}
+
+/* rules */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.step{padding:24px;display:grid;grid-template-columns:44px 1fr 150px;gap:16px;align-items:center}
+.num{font:24px/1 var(--display);width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;align-self:start}
+h3{font-size:26px;line-height:1.1;color:var(--gold);margin-bottom:6px}
+.step p{color:var(--soft);font-size:16px}
+.art{display:flex;justify-content:center}
+.pad{width:150px;border-radius:14px;display:block}
+.skulls{display:flex;gap:6px;justify-content:center;align-items:center;height:46px}
+.skulls i{width:38px;height:38px;background:var(--gold);-webkit-mask:url(/img/skull.png) center/contain no-repeat;mask:url(/img/skull.png) center/contain no-repeat}
+.skulls .over{background:var(--red);width:46px;height:46px}
+.skulls .no{background:#3a4566}
+.skulls .claim{margin-left:12px;-webkit-mask-image:url(/img/claim.png);mask-image:url(/img/claim.png)}
+.eg{text-align:center;margin:34px 0 14px;font:22px/1.5 var(--display);color:var(--dim)}
+.eg b{color:var(--gold)}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.out{padding:24px 16px;text-align:center;border-bottom:6px solid var(--red)}
+.out span{display:block;color:var(--soft);font-size:16px;margin:14px 0 6px}
+.out strong{display:block;font-size:28px;line-height:1.1;color:var(--red)}
+.out em{font-size:18px}
+.out.good{border-color:var(--gold)}
+.out.good strong{color:var(--gold)}
+.foot{text-align:center;margin-top:22px;font-size:15px;color:var(--dim)}
+
+/* arenas */
+.arenas{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.big{grid-column:1/-1}
+.arenas img{display:block;width:100%;border-radius:20px}
+.big img{aspect-ratio:2.35;object-fit:cover}
+figcaption{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;padding:10px 4px 0}
+figcaption b{font-size:26px}
+figcaption span{font-size:14px;color:var(--dim);letter-spacing:.06em}
+.small figcaption b{font-size:21px}
+
+/* characters and weapons */
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.gear h2{font-size:36px}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.char{padding:18px;text-align:center;border:3px solid transparent}
+.char.premium{border-color:var(--special)}
+.char img{height:270px;width:auto;object-fit:contain;display:block;margin:0 auto 12px}
+.char b,.guns b{display:block;font-size:24px}
+.char em{display:inline-block;font-size:15px;margin-top:6px;padding:3px 14px;border-radius:20px;background:var(--special);color:var(--ink)}
+.char em.free{background:var(--button);color:var(--text)}
+.guns{display:grid;gap:14px}
+.guns li{display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto auto;align-content:center;height:113px;padding:0 20px}
+.guns span{grid-row:1/3;display:grid;place-items:center}
+.guns img{width:calc(var(--w) * .43px)}
+.guns b{align-self:end}
+.guns small{color:var(--dim);font-size:14px}
+
+/* friends */
+.friends{display:grid;grid-template-columns:600px 1fr;gap:40px;align-items:center}
+.room{display:block;width:100%;border-radius:20px}
+.friends p{color:var(--soft)}
+.friends .msg{margin-top:20px;background:var(--button);color:var(--text);border-radius:20px 20px 20px 6px;padding:16px 20px;font-size:16px;overflow-wrap:anywhere}
+.msg span{color:var(--cyan);text-decoration:underline}
+
+footer{background:#070914;padding:34px 16px;text-align:center;color:var(--dim);font-size:15px}
+footer img{width:130px;display:block;margin:0 auto}
+footer nav{display:flex;gap:26px;justify-content:center;margin:16px 0 8px}
+footer a{color:var(--text);text-decoration:none;padding:4px 0}
+footer a:hover{text-decoration:underline}
+
+@media(min-width:1100px) and (max-width:1279px){
+  .veil{background:linear-gradient(90deg,var(--ink) 400px,rgba(14,18,32,.8) 470px,rgba(14,18,32,0) 570px)}
+}
+
+/* tablets and narrow windows: the hero stacks, like on a phone */
+@media(max-width:1099px){
+  .hero{height:auto;flex-direction:column;padding-bottom:36px}
+  .veil{display:none}
+  .copy{display:contents}
+  .logo{width:260px;margin-top:28px;order:1}
+  h1{font-size:48px;text-align:center;margin:20px 0 18px;order:2}
+  .hero picture{order:3;width:100%}
+  .hero picture img{position:static;width:100%;max-width:100%;height:auto;display:block}
+  .copy p{order:4;text-align:center;padding:18px 22px 0}
+  .hero .btns{order:5;justify-content:center;margin-top:22px}
+  .step{grid-template-columns:44px 1fr;align-content:start}
+  .art{grid-column:1/-1}
+}
+@media(max-width:899px){
+  .gear{grid-template-columns:1fr;gap:44px}
+  .friends{grid-template-columns:1fr;gap:18px}
+  .room{max-width:600px;margin:0 auto}
+  .outs{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:700px){
+  .logo{width:215px;margin-top:20px}
+  h1{font-size:36px;margin:18px 0 16px}
+  .copy p{padding-top:16px;font-size:16px}
+  .hero .btns{width:100%;padding:0 18px;margin-top:20px;gap:12px}
+  .hero{padding-bottom:30px}
+  .btn{flex:1;min-width:0;padding:8px 6px 10px;font-size:20px}
+  .btns.end{margin-top:32px}
+  .wrap{padding:44px 18px}
+  h2,.gear h2{font-size:31px;margin-bottom:22px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{padding:18px;grid-template-columns:38px 1fr;gap:14px}
+  .num{width:38px;height:38px;font-size:20px}
+  .eg{margin-top:26px}
+  .out{padding:16px}
+  .out span{margin:8px 0 4px}
+  .out strong{font-size:25px}
+  .arenas{gap:18px 12px}
+  .big img{aspect-ratio:1.447}
+  .small img{aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+  .small figcaption{display:block}
+  .small figcaption b,.small figcaption span{display:block}
+  .small figcaption b{font-size:18px}
+  .small figcaption span{font-size:11px;letter-spacing:0}
+  .char img{height:200px}
+  .guns li{grid-template-columns:150px 1fr;height:92px;padding:0 12px}
+  .guns img{width:calc(var(--w) * .31px)}
+  .guns b{font-size:20px}
+}

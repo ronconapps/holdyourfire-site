@@ -3,11 +3,17 @@
   var cfg = window.HYF || {};
   var $ = function (id) { return document.getElementById(id); };
   var play = $("play"), ios = $("ios"), soon = $("soon");
-  if (play) play.href = cfg.PLAY_URL;
+  if (play) {
+    if (cfg.PLAY_PUBLIC === true) play.href = cfg.PLAY_URL;
+    else { play.setAttribute("aria-disabled", "true"); play.removeAttribute("href"); play.textContent = "Google Play: coming soon"; }
+  }
   if (ios) {
     if (cfg.APP_STORE_ID && /^[0-9]+$/.test(cfg.APP_STORE_ID)) { ios.href = "https://apps.apple.com/app/id" + cfg.APP_STORE_ID; if (soon) soon.hidden = true; }
     else { ios.setAttribute("aria-disabled", "true"); ios.removeAttribute("href"); ios.textContent = "App Store: coming soon"; }
   }
+  // Once either store link above is live, the invitation page's "New here?" line points to it.
+  var intro = $("intro");
+  if (intro && ((play && play.getAttribute("href")) || (ios && ios.getAttribute("href")))) intro.textContent = "Get Hold Your Fire using the download link below.";
   var view = $("view"); if (!view) return;
   var path = location.pathname.replace(/\/+$/, "");
   var m = path.match(/^\/r\/([^\/]+)$/);

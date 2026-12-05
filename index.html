@@ -2,29 +2,110 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hold Your Fire</title>
 <meta name="description" content="Hold Your Fire: a fast multiplayer arena game for your phone. Play offline against bots or online with friends.">
-<link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<main id="view" data-page="home">
-<h1>Hold Your Fire</h1>
-<p class="tag">A fast multiplayer arena game for your phone.</p>
-<div id="invite" hidden>
-  <div class="card">
-    <p class="label">You are invited to a room</p>
-    <p class="code" id="code"></p>
-    <button class="copy" id="copy" type="button" hidden>Copy code</button>
+<main>
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="/img/hero-mobile.webp" width="1170" height="1061">
+    <img src="/img/hero-2200.webp" srcset="/img/hero-1440.webp 1440w, /img/hero-2200.webp 2200w" sizes="100vw" width="2200" height="1253" alt="Eight players around the claim pad in the Frostbite snow maze" fetchpriority="high">
+  </picture>
+  <div class="veil"></div>
+  <div class="copy">
+    <img class="logo" src="/img/logo.webp" width="700" height="416" alt="Hold Your Fire">
+    <h1><span>ONE DEATH</span> <span>TOO MANY.</span> <span class="red">THE DEAD WIN.</span></h1>
+    <p>Every match has a death target. One shot kills. Nobody tells you the count.</p>
+    <div class="btns">
+      <a class="btn" data-store="play" aria-disabled="true"><small>Coming Soon</small>Google Play</a>
+      <a class="btn alt" data-store="ios" aria-disabled="true"><small>Coming Soon</small>App Store</a>
+    </div>
   </div>
-  <p><strong>Already have the game?</strong> Tap the invitation link again on your phone and Hold Your Fire opens with this code ready. You still press JOIN.</p>
-  <p><strong>New here?</strong> Install the game below, then tap the invitation link again. Or open the game, choose PLAY ONLINE &rarr; JOIN WITH CODE and type the code.</p>
-  <p class="dim">The room may be full or already closed. The game checks that when you join; this page does not.</p>
-</div>
-<div id="badlink" class="card err" hidden><p>This invitation link is not valid. Ask your friend to share the room again from the game.</p></div>
-<div id="missing" class="card" hidden><p>This page does not exist.</p><p><a href="/">Hold Your Fire home</a></p></div>
-<a id="play" class="btn" href="#">Get it on Google Play</a>
-<a id="ios" class="btn alt" href="#">Download on the App Store</a>
-<p class="dim" id="soon">The iPhone version is coming soon.</p>
-<p class="dim"><a href="/privacy/">Privacy Policy</a> &middot; <a href="/support/">Support</a></p>
+</section>
+
+<section class="band rules"><div class="wrap">
+  <h2>COUNT EVERY DEATH</h2>
+  <ol class="steps">
+    <li class="card step"><span class="num">1</span>
+      <div><h3>REACH THE TARGET</h3><p>The match opens with how many must die. Nobody tells you how many have. Reaching the target does not win by itself.</p></div>
+      <div class="art"><div class="skulls" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></li>
+    <li class="card step"><span class="num">2</span>
+      <div><h3>THEN CLAIM IT</h3><p>A living player holds a claim pad for 0.8 seconds. A separate 10-second countdown then runs on its own. A wrong claim means the dead win.</p></div>
+      <div class="art"><img src="/img/pad.webp" width="340" height="200" alt="A claim pad" class="pad" loading="lazy"></div></li>
+  </ol>
+  <p class="eg">Example: <b>3</b> must die</p>
+  <div class="outs">
+    <div class="card out good"><div class="skulls" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="claim"></i></div><span>Target reached and claim completed</span><strong>THE SURVIVORS WIN</strong></div>
+    <div class="card out"><div class="skulls" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="over"></i></div><span>One death beyond the target</span><strong>THE DEAD WIN<br><em>AT ONCE</em></strong></div>
+    <div class="card out"><div class="skulls" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="no"></i></div><span>Target not reached before time expires</span><strong>THE DEAD WIN</strong></div>
+  </div>
+  <p class="foot">Claim pads unlock 10 seconds in. If time runs out with no completed claim, the dead win, even on target. Exception: if nobody has died, nobody wins.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>FOUR ARENAS</h2>
+  <div class="arenas">
+      <figure class="big">
+        <picture><source media="(max-width:700px)" srcset="/img/frostbite-mobile.webp" width="1000" height="690">
+          <img src="/img/frostbite-1800.webp" srcset="/img/frostbite-1000.webp 1000w, /img/frostbite-1800.webp 1800w" sizes="(max-width:1160px) 100vw, 1112px" width="1800" height="828" alt="FROSTBITE arena at the start of a match" loading="lazy"></picture>
+        <figcaption><b>FROSTBITE</b><span>SNOW MAZE, ONE FLAG</span></figcaption>
+      </figure>
+      <figure class="big">
+        <picture><source media="(max-width:700px)" srcset="/img/kiln-mobile.webp" width="1000" height="690">
+          <img src="/img/kiln-1800.webp" srcset="/img/kiln-1000.webp 1000w, /img/kiln-1800.webp 1800w" sizes="(max-width:1160px) 100vw, 1112px" width="1800" height="828" alt="KILN COURT arena at the start of a match" loading="lazy"></picture>
+        <figcaption><b>KILN COURT</b><span>SUN-BAKED COURTYARD</span></figcaption>
+      </figure>
+      <figure class="small">
+        <img src="/img/millrace.webp" width="1000" height="460" alt="MILLRACE arena at the start of a match" loading="lazy">
+        <figcaption><b>MILLRACE</b><span>OLD MILL ON THE RIVER</span></figcaption>
+      </figure>
+      <figure class="small">
+        <img src="/img/railyard.webp" width="1000" height="460" alt="RAILWAY YARD arena at the start of a match" loading="lazy">
+        <figcaption><b>RAILWAY YARD</b><span>TWO TRACKS, ONE FLAG</span></figcaption>
+      </figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap gear">
+  <div>
+    <h2>SOLDIER OR ROBOT</h2>
+    <div class="chars">
+      <div class="card char"><img src="/img/soldier.webp" width="450" height="794" alt="Soldier" loading="lazy"><b>SOLDIER</b><em class="free">FREE</em></div>
+      <div class="card char premium"><img src="/img/robot.webp" width="454" height="799" alt="Robot" loading="lazy"><b>ROBOT</b><em>PREMIUM</em></div>
+    </div>
+  </div>
+  <div>
+    <h2>THREE WEAPONS</h2>
+    <ul class="guns">
+      <li class="card"><span><img src="/img/blaster.webp" width="266" height="116" alt="" style="--w:266" loading="lazy"></span><b>BLASTER</b><small>6 ROUNDS</small></li>
+      <li class="card"><span><img src="/img/ak47.webp" width="432" height="184" alt="" style="--w:432" loading="lazy"></span><b>AK-47</b><small>8 ROUNDS</small></li>
+      <li class="card"><span><img src="/img/handcannon.webp" width="338" height="138" alt="" style="--w:338" loading="lazy"></span><b>HAND CANNON</b><small>8 ROUNDS</small></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>PLAY WITH FRIENDS</h2>
+  <div class="friends">
+    <img src="/img/room.webp" width="948" height="720" alt="A private room in the game, showing its room code and the SHARE ROOM button" class="room" loading="lazy">
+    <div>
+      <p>Create a private room and press SHARE ROOM. Only people with the code can join.</p>
+      <p class="msg">Join my room in Hold Your Fire! The code is K7M2QX.<br><span>https://holdyourfire.in/r/K7M2QX</span></p>
+    </div>
+  </div>
+  <div class="btns end">
+      <a class="btn" data-store="play" aria-disabled="true"><small>Coming Soon</small>Google Play</a>
+      <a class="btn alt" data-store="ios" aria-disabled="true"><small>Coming Soon</small>App Store</a>
+    </div>
+</div></section>
 </main>
+
+<footer>
+  <img src="/img/logo.webp" width="700" height="416" alt="" loading="lazy">
+  <nav><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a></nav>
+  <small>© 2026 Roncon</small>
+</footer>
 <script src="/site.js"></script>
-<script src="/page.js"></script>
+<script src="/home.js"></script>
 </body></html>
