@@ -26,6 +26,9 @@ h1 span{display:block;white-space:nowrap}
 .btn small{font:700 12px/1.4 "Nunito",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .btn.live small{display:none}
 .btn.live{min-height:62px}
+.btn.live{flex-direction:row;gap:12px}
+.btn .ic{width:28px;height:28px;flex:none}
+.btn.live span{display:block}
 .btn[aria-disabled=true]{cursor:default}
 .btns.end{justify-content:center;margin-top:46px}
 

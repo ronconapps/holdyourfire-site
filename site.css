@@ -10,6 +10,8 @@ h1{font-size:2.2rem;letter-spacing:.04em;margin:.2rem 0;color:#f2b84b;text-trans
 .btn{display:block;margin:.7rem 0;padding:.95rem 1rem;border-radius:.7rem;background:#f2b84b;color:#14110f;text-decoration:none;font-weight:700}
 .btn.alt{background:#2c2620;color:#f4efe6;border:1px solid #4a4037}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btn:has(.ic){display:flex;align-items:center;justify-content:center;gap:.7rem}
+.btn .ic{width:1.5rem;height:1.5rem;flex:none}
 button.copy{margin-top:.4rem;padding:.5rem 1rem;border-radius:.5rem;border:1px solid #4a4037;background:#2c2620;color:#f4efe6;font:inherit}
 .dim{color:#a99f8f;font-size:.9rem}
 .err{color:#f0a08a}
